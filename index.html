@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>@parker_pedia 衛教、科普與觀影心得索引</title>
+  <title>@parker_pedia 衛教、科普與表演心得索引</title>
   <link rel="stylesheet" href="./styles.css">
   <style>
     body{background:#eef2ef}
@@ -52,13 +52,13 @@
         <div class="author"><div class="author-icon" aria-hidden="true">P</div><div><h1>帕克</h1><p>@parker_pedia</p></div></div>
         <div class="sidebar-heading">單元</div>
         <nav id="unit-nav" class="unit-nav" aria-label="選擇單元"></nav>
-        <div class="sidebar-foot"><span id="source-count"></span><span>整理日期：2026-11-21</span></div>
+        <div class="sidebar-foot"><span id="source-count"></span><span>整理日期：2026-12-04</span></div>
       </aside>
       <button class="column-resizer" type="button" data-column="sidebar" aria-label="調整分類欄寬度" title="拖曳調整欄寬；雙擊恢復預設"></button>
       <section class="results" aria-label="貼文列表">
         <div class="section-heading"><div><p class="eyebrow">THREADS / 公開串文與回覆</p><h2 id="current-unit">全部貼文</h2></div><span id="result-count" class="result-count" aria-live="polite"></span></div>
         <p id="unit-description" class="section-description"></p>
-        <p class="coverage">已檢視範圍：公開串文已讀至平台目前可見的最早貼文（2024/11），回覆讀至平台目前可見範圍，並檢視轉發內容；收錄衛教、科普、研究文字與具文字脈絡的觀影心得，純影片且無文字補充者略過。</p>
+        <p class="coverage">收錄衛教、科普、研究文字，以及具文字脈絡的觀影、音樂劇與音樂會心得；純影片且無文字補充者略過。歷史公開串文已檢視至 2024/11，最新串文檢視至 2026/12/03；回覆依平台可見範圍整理。</p>
         <div class="controls">
           <label class="search-field"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><input id="search" type="search" placeholder="搜尋主題、摘要、日期" aria-label="搜尋貼文"></label>
           <label class="sort-field">類型 <select id="kind" aria-label="內容類型"><option value="">全部</option><option value="串文">串文</option><option value="回覆">回覆</option></select></label>
@@ -73,6 +73,9 @@
   </div>
   <script>
     const posts = [
+      { date: "2026-12-03", kind: "串文", category: "音樂會", title: "高師大管樂音樂會：鐘琴的清澈與打擊樂的張力", summary: "作者記錄高師大管樂演出的聆聽感受：開場稍有不穩，隨後恢復節奏，鐘琴的清脆音色帶來空靈、純淨的畫面；後半場的和諧與打擊樂的激昂節奏，以及曲目的張力起伏，讓人投入其中。", id: "DgfgGFFEwKK" },
+      { date: "2026-11-22", kind: "串文", category: "音樂會", title: "王羽佳與馬勒樂團：從微弱音群聽見演奏的層次", summary: "作者從王羽佳細膩的觸鍵談起，特別欣賞低音量快速音群中的細微變化，形容如同湖面漣漪。相較於高亢段落的明顯張力，更打動他的是細膩層次所傳遞的情緒，以及馬勒樂團與鋼琴協奏曲的整體搭配。", id: "DgA9lSqEwh4" },
+      { date: "2026-11-05", kind: "串文", category: "醫學與健康", title: "維他命 D 與耳石脫落：作者分享的研究線索", summary: "作者從家人的耳石脫落困擾出發，分享維他命 D3 補充與復發風險的研究說法，並比較不同補充劑量；貼文未列出可核對的具體研究。", caution: "原文所述效果與劑量尚未核對，不作為個人補充或治療建議。", id: "DfW_NJKEy0S" },
       { date: "2026-11-01", kind: "串文", category: "運動與人體", title: "久坐手麻與神經滑動：症狀處理之外還要評估什麼？", summary: "作者分享正中、尺與橈神經滑動的教學影片，指出這類方法的效果因人而異，偏向處理下游症狀；造成手麻的上游原因仍需要進一步評估。", id: "DfM2f89k-xJ" },
       { date: "2026-11-01", kind: "回覆", category: "運動與人體", title: "一定要運動滿 30 分鐘才有燃脂效果嗎？", summary: "回應爬坡機訓練文宣，作者質疑「30 分鐘以上才有燃脂效果」的依據，並表示目前研究不支持這種固定時間門檻的說法。", id: "DfMumzZk4QS" },
       { date: "2026-10-31", kind: "串文", category: "觀影心得", title: "遊戲人生 Zero", summary: "劇場版Zero\n這些年上映共刷了 7 刷\n每次都還是很好看，落淚的點\n每次都煞不住。\n開賣一小時就被清光 跟音樂劇一樣難搶\n\n原作小說第六集的改編\n描述和平的遊戲世界誕生前的殘酷大戰\n人類如何在各大種族爭鬥中存活\n壯烈、悲痛、一次又一次的失敗\n卻不斷努力前行最後迎來終結", id: "DfJgumSkw4L" },
@@ -373,7 +376,10 @@
       };
     }
     // Curated subject classifications; film reviews retain their original category.
-    const categories = ["觀影心得", "物理與現象", "化學與生活", "生物與生命", "醫學與健康", "營養與代謝", "運動與人體", "動物與寵物", "心理與認知", "科技與學習", "考古與人類學"];
+    const categories = ["觀影心得", "音樂劇", "音樂會", "物理與現象", "化學與生活", "生物與生命", "醫學與健康", "營養與代謝", "運動與人體", "動物與寵物", "心理與認知", "科技與學習", "考古與人類學"];
+    // A review can appear in another topic without duplicating its post ID.
+    const additionalTopics = { DHdyeVYTc6f: ["音樂劇"] };
+    const postCategories = post => [post.category, ...(additionalTopics[post.id] || [])];
     const state = { category: "", kind: "", query: "", sort: "new", selected: posts[0].id };
     const mobileReader = matchMedia("(max-width:1050px)");
     let listScrollY = 0;
@@ -425,22 +431,25 @@
     function visiblePosts() {
       const query = state.query.trim().toLocaleLowerCase();
       return posts.filter(post =>
-        (!state.category || post.category === state.category) &&
+        (!state.category || postCategories(post).includes(state.category)) &&
         (!state.kind || post.kind === state.kind) &&
-        (!query || [post.title, post.summary, post.date, post.category, post.caution].some(value => (value || "").toLocaleLowerCase().includes(query)))
+        (!query || [post.title, post.summary, post.date, ...postCategories(post), post.caution].some(value => (value || "").toLocaleLowerCase().includes(query)))
       ).sort((a, b) => state.sort === "new" ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date));
     }
 
     function orderedCategories() {
+      const pinned = ["觀影心得", "音樂劇", "音樂會"];
       const latest = new Map();
       for (const post of posts) {
-        if (post.category === "觀影心得") continue;
-        if (post.date > (latest.get(post.category) || "")) latest.set(post.category, post.date);
+        for (const category of postCategories(post)) {
+          if (pinned.includes(category)) continue;
+          if (post.date > (latest.get(category) || "")) latest.set(category, post.date);
+        }
       }
       // Keep the established order when categories share the latest date.
-      const topics = [...new Set([...categories.filter(category => category !== "觀影心得"), ...latest.keys()])];
+      const topics = [...new Set([...categories.filter(category => !pinned.includes(category)), ...latest.keys()])];
       topics.sort((a, b) => (latest.get(b) || "").localeCompare(latest.get(a) || ""));
-      return ["", "觀影心得", ...topics];
+      return ["", ...pinned, ...topics];
     }
 
     function renderNav() {
@@ -450,7 +459,7 @@
         const button = node("button", "unit-button", label || "全部貼文");
         button.type = "button";
         button.setAttribute("aria-current", category === state.category ? "page" : "false");
-        button.append(node("span", "unit-count", String(category ? posts.filter(post => post.category === category).length : posts.length)));
+        button.append(node("span", "unit-count", String(category ? posts.filter(post => postCategories(post).includes(category)).length : posts.length)));
         button.addEventListener("click", () => { state.category = category; render(); });
         return button;
       }
@@ -515,6 +524,7 @@
       }
       const tags = node("div", "tag-row");
       tags.append(node("span", "tag", post.kind), node("span", "tag", post.category));
+      for (const category of additionalTopics[post.id] || []) tags.append(node("span", "tag", category));
       container.append(tags);
       const source = node("div", "source-block");
       source.append(node("span", "source-label", "來源 · Threads"));
