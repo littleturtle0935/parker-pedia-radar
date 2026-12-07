@@ -52,13 +52,13 @@
         <div class="author"><div class="author-icon" aria-hidden="true">P</div><div><h1>帕克</h1><p>@parker_pedia</p></div></div>
         <div class="sidebar-heading">單元</div>
         <nav id="unit-nav" class="unit-nav" aria-label="選擇單元"></nav>
-        <div class="sidebar-foot"><span id="source-count"></span><span>整理日期：2026-12-04</span></div>
+        <div class="sidebar-foot"><span id="source-count"></span><span>整理日期：2026-12-07</span></div>
       </aside>
       <button class="column-resizer" type="button" data-column="sidebar" aria-label="調整分類欄寬度" title="拖曳調整欄寬；雙擊恢復預設"></button>
       <section class="results" aria-label="貼文列表">
         <div class="section-heading"><div><p class="eyebrow">THREADS / 公開串文與回覆</p><h2 id="current-unit">全部貼文</h2></div><span id="result-count" class="result-count" aria-live="polite"></span></div>
         <p id="unit-description" class="section-description"></p>
-        <p class="coverage">收錄衛教、科普、研究文字，以及具文字脈絡的觀影、音樂劇與音樂會心得；純影片且無文字補充者略過。歷史公開串文已檢視至 2024/11，最新串文檢視至 2026/12/03；回覆依平台可見範圍整理。</p>
+        <p class="coverage">收錄衛教、科普、研究文字，以及具文字脈絡的觀影、音樂劇與音樂會心得；純影片且無文字補充者略過。歷史公開串文已檢視至 2024/11，本次檢查至 2026/12/07，最新收錄串文為 2026/12/06；回覆依平台可見範圍整理。</p>
         <div class="controls">
           <label class="search-field"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><input id="search" type="search" placeholder="搜尋主題、摘要、日期" aria-label="搜尋貼文"></label>
           <label class="sort-field">類型 <select id="kind" aria-label="內容類型"><option value="">全部</option><option value="串文">串文</option><option value="回覆">回覆</option></select></label>
@@ -73,6 +73,8 @@
   </div>
   <script>
     const posts = [
+      { date: "2026-12-06", kind: "串文", category: "觀影心得", title: "愚者之夜｜反烏托邦中的階級與掙扎", summary: "作者分享初看《愚者之夜》的感受，關注科幻反烏托邦設定中，社會底層面對的困境與選擇；也特別留意提琴配樂如何襯托繁華城市與階級處境之間的反差。", summaryOnly: true, id: "DgkrGSBE_oa" },
+      { date: "2026-12-05", kind: "串文", category: "觀影心得", title: "盧丹的惡魔｜宗教、權力與獵巫的壓迫感", summary: "作者觀看重映的《盧丹的惡魔》，從宗教衝突、政治角力、性壓抑與群眾盲從等面向，解讀主角遭到指控的故事。他認為電影以令人窒息、沉重的方式呈現個人被時代環境與權力鬥爭吞沒的無力感。", summaryOnly: true, id: "Dgj5Eink4RX" },
       { date: "2026-12-03", kind: "串文", category: "音樂會", title: "高師大管樂音樂會：鐘琴的清澈與打擊樂的張力", summary: "作者記錄高師大管樂演出的聆聽感受：開場稍有不穩，隨後恢復節奏，鐘琴的清脆音色帶來空靈、純淨的畫面；後半場的和諧與打擊樂的激昂節奏，以及曲目的張力起伏，讓人投入其中。", id: "DgfgGFFEwKK" },
       { date: "2026-11-22", kind: "串文", category: "音樂會", title: "王羽佳與馬勒樂團：從微弱音群聽見演奏的層次", summary: "作者從王羽佳細膩的觸鍵談起，特別欣賞低音量快速音群中的細微變化，形容如同湖面漣漪。相較於高亢段落的明顯張力，更打動他的是細膩層次所傳遞的情緒，以及馬勒樂團與鋼琴協奏曲的整體搭配。", id: "DgA9lSqEwh4" },
       { date: "2026-11-05", kind: "串文", category: "醫學與健康", title: "維他命 D 與耳石脫落：作者分享的研究線索", summary: "作者從家人的耳石脫落困擾出發，分享維他命 D3 補充與復發風險的研究說法，並比較不同補充劑量；貼文未列出可核對的具體研究。", caution: "原文所述效果與劑量尚未核對，不作為個人補充或治療建議。", id: "DfW_NJKEy0S" },
@@ -508,13 +510,13 @@
         return;
       }
       const top = node("div", "detail-top");
-      top.append(node("span", "detail-kicker", (post.category === "觀影心得" ? "貼文原文 / " : "貼文摘要 / ") + post.category), node("time", "detail-date", post.date.replaceAll("-", "/")));
+      top.append(node("span", "detail-kicker", (post.category === "觀影心得" && !post.summaryOnly ? "貼文原文 / " : "貼文摘要 / ") + post.category), node("time", "detail-date", post.date.replaceAll("-", "/")));
       const copy = editorialCopy(post);
       container.append(top, node("h2", "detail-title", copy.title), node("p", "detail-summary", copy.summary));
       const heading = node("h3", "detail-heading", post.category === "觀影心得" ? "原文" : "整理重點");
       const points = node("ul", "detail-points");
       if (post.category === "觀影心得") {
-        container.append(heading);
+        if (!post.summaryOnly) container.append(heading);
       } else {
         for (const point of copy.points) {
           points.append(node("li", "", point));
