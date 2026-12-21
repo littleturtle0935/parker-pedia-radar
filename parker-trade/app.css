@@ -62,20 +62,20 @@ article+article{border-top:1px solid #eaf0f8}
 @media(max-width:365px){.folds button{font-size:.75rem}.folds{gap:6px}.folds i{display:none}.radar>.titleLine{gap:4px;margin-inline:11px}.postGrid{padding-inline:11px;grid-template-columns:42px auto 1fr 16px}.post .amount,.post>time{font-size:.85rem}.fact>span:first-child{gap:7px}.fact .other{font-size:.78rem}.facts{padding-inline:8px}.tradeLine{gap:7px}.tradeLine span+span{padding-left:7px}.tradeTop h2{font-size:.91rem}.locate button{font-size:.76rem}.tools{padding-inline:11px}}
 @media(max-width:390px){.locate button{white-space:nowrap;padding:9px 5px;gap:3px;font-size:.77rem}.locate button span{font-size:.76rem}.locate button i{display:none}.locate button span{flex-shrink:0}}
 
-.heroFront{display:flex;align-items:center;gap:clamp(26px,4.8vw,74px);justify-content:flex-start}
-.pnl{display:flex;align-items:flex-start;flex-direction:column;gap:4px;text-align:left;background:#ffffffed;padding:13px 21px;border-radius:14px;box-shadow:0 3px 15px #2348910a;border:1px solid #d6e6ff;color:#304a70}
-.pnl>span{display:flex;align-items:center;gap:8px;font-weight:600;font-size:.9rem;white-space:nowrap}
-.pnl strong{font-size:2.15rem;line-height:1.2;color:#ca3748;letter-spacing:-.02em}
-.pnl small{font-size:1rem}.pnl i{font-size:.82rem;color:#4976be}
-.pnl span.gross{font-size:.82rem;color:#576d8a;font-weight:500}
-.pnl:hover{background:white;border-color:#9abef9}
 .headline small{color:#bd3646;font-weight:600}
 #morePosts{margin:0 auto;padding:15px;width:100%;justify-content:center;font-size:.93rem;font-weight:600;color:#245fe4;background:#f6f9ff;border-top:1px solid var(--line)}
 #morePosts:hover{background:#ebf3ff}
 #morePosts[aria-expanded=true] i{transform:rotate(180deg)}
-@media(min-width:941px){.heroFront{padding-block:20px}.hero:before{background-size:auto 100%}.stats span+span:before{margin-left:12px;margin-right:8px}}
-@media(min-width:941px) and (max-width:1130px){.heroFront{gap:22px}.stats{font-size:.89rem}.pnl{padding:12px 15px}.stats span+span:before{margin-left:7px;margin-right:3px}.hero:before{background-position:right -72px center}}
-@media(max-width:940px){.heroFront{display:block;padding-bottom:14px;background:linear-gradient(90deg,#edf5ff 11%,#edf5ffe6 41%,transparent 72%),linear-gradient(0deg,#edf5ff 30%,transparent 53%)}.hero:before{background-size:580px auto;background-position:right -53px top -1px}.pnl{margin-top:13px;width:100%;display:grid;grid-template-columns:1fr auto;gap:3px 8px;align-items:center;padding:10px 15px}.pnl strong{grid-column:2;grid-row:1/3;font-size:1.82rem}.pnl>span{font-size:.87rem}.pnl span.gross{font-size:.79rem}}
-@media(max-width:700px){.hero:before{background-size:445px auto;background-position:right -65px top -4px}}
-@media(max-width:560px){.hero:before{background-size:375px auto;background-position:right -49px top -4px}.heroFront{padding-bottom:11px}.pnl{padding:9px 10px;gap:3px 2px;border-radius:10px;margin-top:10px}.pnl strong{font-size:1.57rem}.pnl small{font-size:.88rem}.pnl span.gross{font-size:.75rem}.pnl>span{font-size:.82rem;gap:4px}}
-@media(max-width:380px){.hero:before{background-size:310px auto;background-position:right -40px top 4px}.pnl strong{font-size:1.37rem}.pnl{padding:8px}.pnl>span{font-size:.77rem}.pnl small{font-size:.8rem}}
+
+.pnl{align-self:stretch;display:flex;align-items:center;gap:8px;color:#526886;font-weight:500;font-size:.89rem;padding:8px 0 10px;margin:3px 0 0;border-bottom:1px solid #e7edf6;white-space:nowrap}
+.pnl strong{font-size:1.04rem;color:#244772;font-weight:650;letter-spacing:.005em}
+.pnl i{color:#738aa6;font-size:.83rem}
+.pnl:hover strong,.pnl:hover i{color:var(--blue)}
+.selected .tradeLine{margin:10px 0 12px}
+.selected .fact{min-height:61px}
+.selected .explain{margin:12px 0}
+@media(max-width:1119px){.selected .fact{min-height:56px}.selected .postTime{padding-bottom:10px}}
+@media(max-width:940px){.selected .fact{min-height:46px}.selected .postTime{padding-bottom:0}.pnl{font-size:.85rem;padding:6px 0 9px}.pnl strong{font-size:1rem}}
+@media(max-width:380px){.pnl{font-size:.8rem;gap:6px}.pnl strong{font-size:.93rem}}
+
+@media(min-width:941px){.heroFront{background:linear-gradient(90deg,#edf5ff 490px,transparent 59%)}.chartCard{display:flex;flex-direction:column}.chartCard #plot{flex:auto}}

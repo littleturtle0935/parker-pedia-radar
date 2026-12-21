@@ -94,6 +94,7 @@ function highlight(){
 function details(){
  let p=selected.p;
  $('#selected').innerHTML=`<div class="tradeTop"><div class="postTitle">${badge(p)}<h2>${date(p.day)} 華航期${p.side==='sell'?'平倉':p.type==='進場'?'買進':'加倉'} ${p.items.length} 口</h2></div><button data-share aria-label="複製定位連結" title="複製定位連結">${icon('pairs')}</button></div>
+ <button type="button" class="pnl" data-info aria-label="貼文累計已實現損益正 4,700 元，查看計算差異"><span>貼文累計已實現損益</span><strong>+4,700 元</strong>${icon('info')}</button>
  <div class="tradeLine"><span>合約 <b>${p.symbol}</b></span><span>現股收盤 <b>${money(selected.close)}</b></span></div>
  <div class="facts">${p.items.map(t=>{let m=trades[t.mate];return `<button class="fact ${p.side} ${p.items.length>1&&t===selected?'selectedRow':''}" data-goto="${m.k}" title="查看對應的${m.p.type}貼文"><span><strong>${money(t.price)}</strong><time>${t.time==='未揭露'?'時間未列':t.time}</time></span><span class="other">${date(m.p.day)} ${m.p.type} ${money(m.price)}</span></button>`}).join('')}</div>
  <p class="explain">${p.note}</p><div class="postTime">${icon('clock')}發文於 2026/${date(p.pub)} ${p.posted}</div><a class="source" target="_blank" rel="noopener noreferrer" href="${source+p.id}">${icon('threads')}查看 Threads 原文</a>`;
