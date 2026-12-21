@@ -10,7 +10,6 @@ pairs:'<path d="m10 13 4-4m-1 7-3 3a4.3 4.3 0 0 1-6-6l4-4q2-2 5 0m-2 6q3 2 5 0l4
 search:'<circle cx="10.6" cy="10.6" r="7"/><path d="m16 16 5 5"/>',
 cursor:'<path d="m6 5 14 6-6 2-2 6zM3 2l1 1m6-1v1M2 9h1m11 6 5 5"/>',
 sort:'<path d="M8 20V4L4 8m12-4v16l4-4"/>',
-download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>',
 close:'<path d="m5 5 14 14M5 19 19 5"/>',
 clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
 threads:'<path d="M20 8c-1-4-3.6-6-8-6C6 2 3.5 6.5 3.5 12s3 10 8.7 10c4.6 0 8.3-2.3 8.3-6.3 0-3-3-5-7.4-5-3.1 0-5 1.2-5 3.3 0 3.8 7.7 4.3 7.7-2.5 0-4.8-4.9-6-7.4-3.1"/>'
@@ -176,12 +175,6 @@ async function share(){
  try{await navigator.clipboard.writeText(url.toString());let b=$('#toast');b.textContent='已複製這筆交易的連結';b.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>b.hidden=true,2400)}
  catch{window.prompt('複製這筆交易的連結',url.toString())}
 }
-function download(){
- const data=[['成交日期','成交時刻（台北）','期貨合約','操作','成交價','口數','華航2610收盤價','對應成交日','對應成交價','配對依據','發文時間（台北）','Threads 原文','備註'],...trades.map(t=>{
- let p=t.p,m=trades[t.mate];return ['2026/'+date(p.day),t.time,'華航期 '+p.symbol,p.type,money(t.price),1,money(t.close),'2026/'+date(m.p.day),money(m.price),[2,3].includes(t.k)?'推定':'明細','2026/'+date(p.pub)+' '+p.posted,source+p.id,p.note]
- })];
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+data.map(row=>row.map(s=>'"'+String(s).replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='帕克交易-2610-20261221.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
-}
 $('#q').addEventListener('input',()=>feed());
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');
@@ -210,7 +203,6 @@ document.addEventListener('click',e=>{
  }
  if(b.id==='sort'){reverse=!reverse;feed()}
  if(b.id==='reset')reset();
- if(b.id==='csv')download();
  if(b.hasAttribute('data-info')){
  const dialog=$('dialog');dialog.showModal();dialog.scrollTop=0;
  if(b.closest('.pnl,.summary'))dialog.scrollTop=Math.max(0,$('#calculation').offsetTop-85)
