@@ -26,13 +26,14 @@ const posts=[
 [17,'DhCpQsLHDsF','進場','15:29','再次進場','買進 1 口。12/21 平倉明細列出這口的成本為 21.70 元，對應當天較早的賣單。'],
 [18,'DhKPuUqnAGy','加倉','14:20','加倉後共 2 口','12/18 加買 1 口，兩口平均成本為 21.60 元。這篇在 12/20 週日發布，圖上依成交日定位。'],
 [21,'DhMoiJGIwgY','出場','12:35','損益 +1,700 元','兩口價差合計 0.90 元，未扣成本試算為 +1,800 元。原文寫 +1,700 元，第三張明細為 +1,696 元，未列差額原因。'],
-[22,'DhPURWaHECQ','進場','13:36','再次進場','12/22 13:33:28 買進華航期 202701 一口，成交價 21.70 元，尚無出場貼文。']
+[22,'DhPURWaHECQ','進場','13:36','再次進場','12/22 13:33:28 買進華航期 202701 一口，成交價 21.70 元，尚無出場貼文。'],
+[23,'DhRwOeAo5ji','加倉','12:19','加倉後持有 2 口','12:12:48 買進華航期 202701 一口，成交價 21.40 元。未平倉共 2 口，平均成本 21.55 元。現股 21.35 元為貼文盤中截圖價。']
 ].map(([day,id,type,posted,title,note],i)=>({day,id,type,posted,title,note,i,pub:i===5?20:day,symbol:i<2?'202612':'202701',side:type==='出場'?'sell':'buy',items:[]}));
 const trades=[
 [0,20.75,'12:56:49',1],[1,22.05,'未揭露',0],
 [2,21.50,'12:43:53',3],[3,21.70,'12:51:47',2],
 [4,21.70,'13:27:50',6],[5,21.50,'13:24:26',7],
-[6,21.95,'09:39:44',4],[6,22.15,'09:47:51',5],[7,21.70,'13:33:28',null]
+[6,21.95,'09:39:44',4],[6,22.15,'09:47:51',5],[7,21.70,'13:33:28',null],[8,21.40,'12:12:48',null]
 ].map(([i,price,time,mate],k)=>{const p=posts[i],obj={k,p,price,time,mate,close:STOCK.find(row=>row[0]==='2026-12-'+p.day)[4]};p.items.push(obj);return obj});
 const pairs=[0,2,4,5].map(k=>[trades[k],trades[trades[k].mate]]);
 const money=n=>n.toFixed(2),date=d=>'12/'+d,aggr=p=>p.items.map(t=>money(t.price)).join(' / '),badge=p=>'<span class="badge '+p.side+'"><b class="tri"></b>'+p.type+'</span>';
@@ -78,11 +79,11 @@ function feed(keep=false){
  const mb=$('#morePosts');
  mb.hidden=!remaining;mb.setAttribute('aria-expanded',String(more));
  mb.innerHTML=(more?'收合至前 10 篇':'展開更多（另 '+remaining+' 篇）')+icon('down');
- const header='<div class="postGrid feedHead"><span>成交日</span><span>操作</span><span>貼文摘要</span><span>期貨成交價</span><span>現股收盤</span><span>發文時間</span><span></span></div>';
+ const header='<div class="postGrid feedHead"><span>成交日</span><span>操作</span><span>貼文摘要</span><span>期貨成交價</span><span>現股價</span><span>發文時間</span><span></span></div>';
  $('#feed').innerHTML=list.length?header+'<div class="rows">'+list.map(p=>{
  const t=p.items[0],open=expanded.has(p.i);
  return `<article><button class="post postGrid" data-post="${p.i}" aria-expanded="${open}" aria-controls="body${p.i}"><time datetime="2026-12-${p.day}">${date(p.day)}</time>${badge(p)}<span class="headline">${titles[p.i]||p.title}${p.side==='sell'?'<small>'+p.title.replace('損益 ','')+'</small>':''}</span><span class="amount">${aggr(p)}</span><span class="closing">${money(t.close)}</span><span class="posted">${date(p.pub)} ${p.posted}</span>${icon('down')}</button>
- <div class="postBody" id="body${p.i}" ${open?'':'hidden'}><div class="expandedInfo"><span>華航期 ${p.symbol}</span><span>發文於 ${date(p.pub)} ${p.posted}</span><span>現股收盤 ${money(t.close)} 元</span></div>
+ <div class="postBody" id="body${p.i}" ${open?'':'hidden'}><div class="expandedInfo"><span>華航期 ${p.symbol}</span><span>發文於 ${date(p.pub)} ${p.posted}</span><span>${p.day===23?"現股盤中":"現股收盤"} ${money(t.close)} 元</span></div>
  <p>${p.note}</p><div class="locate">${p.items.map(item=>`<button data-locate="${item.k}" aria-label="對照股價 ${date(p.day)} ${money(item.price)}">${icon('chart')}${item.time==='未揭露'?'時間未列':item.time} · ${money(item.price)} 元 × 1 口<span>對照股價</span></button>`).join('')}<a href="${source+p.id}" target="_blank" rel="noopener noreferrer">${icon('threads')}查看原文</a></div></div></article>`
  }).join('')+'</div>':`<div class="empty">${icon('search')}查無符合的貼文<button id="reset">清除搜尋與篩選</button></div>`;
  $('#sort span').textContent=reverse?'最新優先':'最早優先';
@@ -95,7 +96,7 @@ function details(){
  let p=selected.p;
  $('#selected').innerHTML=`<div class="tradeTop"><div class="postTitle">${badge(p)}<h2>${date(p.day)} 華航期${p.side==='sell'?'平倉':p.type==='進場'?'買進':'加倉'} ${p.items.length} 口</h2></div><button data-share aria-label="複製定位連結" title="複製定位連結">${icon('pairs')}</button></div>
  <button type="button" class="pnl" data-info aria-label="貼文累計已實現損益正 4,700 元，查看計算差異"><span>貼文累計已實現損益</span><strong>+4,700 元</strong>${icon('info')}</button>
- <div class="tradeLine"><span>合約 <b>${p.symbol}</b></span><span>現股收盤 <b>${money(selected.close)}</b></span></div>
+ <div class="tradeLine"><span>合約 <b>${p.symbol}</b></span><span>${p.day===23?"現股盤中":"現股收盤"} <b>${money(selected.close)}</b></span></div>
  <div class="facts">${p.items.map(t=>{let m=trades[t.mate];if(!m)return `<div class="fact buy"><span><strong>${money(t.price)}</strong><time>${t.time}</time></span><span>待出場</span></div>`;return `<button class="fact ${p.side} ${p.items.length>1&&t===selected?'selectedRow':''}" data-goto="${m.k}" title="查看對應的${m.p.type}貼文"><span><strong>${money(t.price)}</strong><time>${t.time==='未揭露'?'時間未列':t.time}</time></span><span class="other">${date(m.p.day)} ${m.p.type} ${money(m.price)}</span></button>`}).join('')}</div>
  <p class="explain">${p.note}</p><div class="postTime">${icon('clock')}發文於 2026/${date(p.pub)} ${p.posted}</div><a class="source" target="_blank" rel="noopener noreferrer" href="${source+p.id}">${icon('threads')}查看 Threads 原文</a>`;
  $('#pairList').innerHTML='<div class="pairrow"><span>華航期合約</span><span>進場價</span><span>出場價</span><span>口數</span><span>價差（元）</span></div>'+pairs.map(pair=>`<div class="pairrow"><span>${pair[0].p.symbol}</span>${pair.map(t=>`<button class="${t.p.side} ${t===selected?'active':''}" data-goto="${t.k}" aria-label="查看 ${date(t.p.day)} ${t.p.type} ${money(t.price)}">${date(t.p.day)} <b>${money(t.price)}</b></button>`).join('')}<span>1 口</span><b>+${money(pair[1].price-pair[0].price)}</b></div>`).join('')
@@ -125,7 +126,7 @@ function draw(){
  const on=selected===t,p=t.p,i=dayIndex(p.day),cx=x(i),cy=y(t.price),buy=p.side==='buy',color=buy?'#e54a5c':'#009778';
  let dx=0,dy=buy?32:-32,visible=!compact||on;
  if(t.k===7)dy=-32;
- if(t.k===8)dy=small?70:32;
+ if(t.k===8)dy=32;
  if(t.k===6){dx=small?0:-12;dy=small?61:38}
  if(t.k===2)dy=small?46:34;
  if(t.k===4)dy=small?46:34;
@@ -140,7 +141,7 @@ function draw(){
  });
  $('#graph').setAttribute('viewBox','0 0 '+W+' '+H);
  $('#graph').innerHTML=`<defs><linearGradient id="fill" x2="0" y2="1"><stop stop-color="#5597ff" stop-opacity=".24"/><stop offset="1" stop-color="#5194ff" stop-opacity=".015"/></linearGradient></defs>${guides}<path d="${line} L${r} ${bot} H${l}Z" fill="url(#fill)"/><path d="M${x(a)} ${top}V${bot}" stroke="#8bb5ff" stroke-dasharray="4 4" stroke-width="1.3"/><path d="${line}" fill="none" stroke="#3074f8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${dots}${stems}${ticks}<g id="cross"></g>`;
- $('#points').innerHTML=pins;$('#span').textContent=rows[0][0].replaceAll('-','/')+' – 12/22';
+ $('#points').innerHTML=pins;$('#span').textContent=rows[0][0].replaceAll('-','/')+' – 12/23';
  $$('[data-range]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.range===period));
  tooltip.hidden=true
 }
@@ -151,7 +152,7 @@ function inspectPlot(e){
  if(!g.rows[index])return hideTip();
  let d=g.rows[index],p=posts.find(p=>'2026-12-'+p.day===d[0]),left=g.x(index),yy=g.y(d[4]);
  $('#cross').innerHTML=`<path stroke="#7493bb" stroke-dasharray="3 4" d="M${left} ${g.top}V${g.bot}"/><circle cx="${left}" cy="${yy}" r="4" fill="#3176ff" stroke="white" stroke-width="2"/>`;
- tooltip.innerHTML=`<strong>${d[0].replaceAll('-','/')}</strong><br>現股收盤　${money(d[4])}<br>高 ${money(d[2])}　低 ${money(d[3])}${p?`<div class="diff">期貨${p.type}　${aggr(p)}</div>`:''}`;
+ tooltip.innerHTML=`<strong>${d[0].replaceAll('-','/')}</strong><br>${d[0]==="2026-12-23"?"現股盤中":"現股收盤"}　${money(d[4])}<br>高 ${money(d[2])}　低 ${money(d[3])}${p?`<div class="diff">期貨${p.type}　${aggr(p)}</div>`:''}`;
  tooltip.hidden=false;
  tooltip.style.left=Math.max(0,Math.min(g.W-tooltip.offsetWidth,left>g.W*.53?left-tooltip.offsetWidth-18:left+18))+'px';
  tooltip.style.top=Math.max(0,Math.min(g.H-tooltip.offsetHeight,yy-tooltip.offsetHeight/2))+'px'
