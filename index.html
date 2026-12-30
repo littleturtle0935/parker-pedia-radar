@@ -58,7 +58,7 @@
       <section class="results" aria-label="貼文列表">
         <div class="section-heading"><div><p class="eyebrow">THREADS / 公開串文與回覆</p><h2 id="current-unit">全部貼文</h2></div><span id="result-count" class="result-count" aria-live="polite"></span></div>
         <p id="unit-description" class="section-description"></p>
-        <p class="coverage">收錄衛教、科普、研究文字，以及具文字脈絡的觀影、音樂劇與音樂會心得；純影片且無文字補充者略過。歷史公開串文已檢視至 2024/11，本次檢查至 2026/12/30，最新收錄串文為 2026/12/27、回覆為 2026/12/24；回覆依平台可見範圍整理。</p>
+        <p class="coverage">收錄衛教、科普、研究文字，以及具文字脈絡的觀影、音樂劇與音樂會心得。音樂演出短評若能從上下文確認場次或曲目，也會收錄。同場的相關串文集中在心得下方。歷史公開串文已檢視至 2024/11，本次檢查至 2026/12/30，最新收錄串文為 2026/12/27、回覆為 2026/12/24；回覆依平台可見範圍整理。</p>
         <div class="controls">
           <label class="search-field"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><input id="search" type="search" placeholder="搜尋主題、摘要、日期" aria-label="搜尋貼文"></label>
           <label class="sort-field">類型 <select id="kind" aria-label="內容類型"><option value="">全部</option><option value="串文">串文</option><option value="回覆">回覆</option></select></label>
@@ -73,19 +73,21 @@
   </div>
   <script>
     const posts = [
-      { date: "2026-12-27", kind: "串文", category: "音樂會", title: "銅管八重奏《狂風》：磅礡與靜謐", summary: "河合和貴的《狂風》以銅管音色帶出開場的磅礡和中段的靜謐。《文明開化的鐘》則以鮮明的曲調喚起舊時代告終、新時代展開的感受。貼文也記錄了上下半場的聆聽感受與王戰的指揮。", id: "Dhch8brI1iq" },
+      { date: "2026-12-27", kind: "串文", category: "音樂會", title: "衛武營《銅管的魅力》｜狂風與鐘聲", summary: "12 月 26 日在衛武營表演廳，由王戰指揮高雄市管樂團銅管重奏團。河合和貴的八重奏《狂風》用銅管音色帶出開場的磅礡與中段的靜謐。《文明開化的鐘》曲調鮮明，有舊時代告終、新時代展開的感覺。", id: "Dhch8brI1iq", related: [["DhZwzP7oxvq", "衛武營表演廳現場"], ["DhaaA_YI7kB", "《狂風》現場短評"]] },
       { date: "2026-12-25", kind: "串文", category: "科技與學習", title: "用 AI 找答案，和真正學會的差別", summary: "從 Threads 上用 AI 找答案的風潮談起，區分取得現成結果與理解內容的學習過程，並以圖解呈現兩者的差別。", id: "DhXUiHVo0n5" },
       { date: "2026-12-24", kind: "回覆", category: "科技與學習", title: "英語考題與口語：不定詞如何表達目的？", summary: "以英語影音中的口語句子為例，說明動作後接 to 加動詞可以表達目的，並比較考題選項在實際會話中的語感。", id: "DhTbWnHE4na" },
       { date: "2026-12-22", kind: "回覆", category: "觀影心得", title: "小說改編動畫：女主角的性格轉變", summary: "原作小說用多集篇幅逐步描繪女主角從低調疏離到鮮明立體的變化。這則心得比較小說與動畫，認為即使動畫由原作者監修，也很難完整呈現這段角色成長。", summaryOnly: true, id: "DhQAJuSkySo" },
       { date: "2026-12-20", kind: "串文", category: "觀影心得", title: "《袒裎相見》：創業壓力與權力失控", summary: "從伊莉莎白・霍姆斯與科技新創詐欺案切入，談紀錄片如何透過訪談與人物互動營造不安感，以及觀影時感受到的創業壓力與權力失衡。", summaryOnly: true, id: "DhKKQrSk_3c" },
       { date: "2026-12-19", kind: "串文", category: "觀影心得", title: "《聲之形》：重映與原作的角色刻畫", summary: "《聲之形》重映勾起三刷電影的回憶，也讓人想起原作漫畫對角色的立體刻畫。", summaryOnly: true, id: "DhHhhkik56S" },
       { date: "2026-12-17", kind: "回覆", category: "科技與學習", title: "選校與選系：校名、分數與就業", summary: "作者回應考上頂尖大學需要多少努力的討論，提醒校名、科系錄取分數與就業出路不一定一致；有些科系校名普通卻就業良好，也有人考得上名校仍選擇其他方向，建議別只糾結校名。", id: "DhDSWYtE7Yi" },
-      { date: "2026-12-13", kind: "串文", category: "音樂會", title: "東京佼成管樂團：《機械巨神》的感動", summary: "作者分享東京佼成管樂團的聆聽心得，欣賞開場小號獨奏綿密、流暢的音色，並特別喜愛《機械巨神》曲目。他形容旋律串起奮鬥、成長與悲傷，在結尾帶出重新啟程的感受，讓自己彷彿成為故事主角，也記錄了現場熱烈而持續的掌聲。", id: "Dg3qcbFE4Rz" },
+      { date: "2026-12-14", kind: "回覆", category: "音樂會", title: "陳忻玥《炙愛》｜板橋耶誕城現場", summary: "在板橋耶誕城的《炙愛》演出串下，推薦有機會一定要聽一次陳忻玥現場。", id: "Dg7VbEyExPB" },
+      { date: "2026-12-13", kind: "串文", category: "音樂會", title: "東京佼成管樂團｜《機械巨神》", summary: "開場的小號獨奏綿密流暢。《機械巨神》的旋律串起奮鬥、成長與悲傷，最後帶出重新啟程的感受，結束後全場掌聲久久未停。", id: "Dg3qcbFE4Rz" },
       { date: "2026-12-12", kind: "串文", category: "營養與代謝", title: "吃得少就沒問題？胰島素敏感性的爭議", summary: "作者以一則門診經驗分享為引子，質疑只看攝取份量就認定各類食物都沒有問題的說法，並延伸談胰島素敏感性與皮膚老化。他認為相關衛教觀點正在改變，另附影片作為延伸；原文未提供可核對的研究資料，這些說法仍屬作者觀點。", caution: "原文的因果推論與效果未經獨立查證，不能作為個人糖尿病預防或飲食治療建議。", id: "Dg1d0DdE-52", related: [["Dg1d5bCk5DQ", "原串文附上的飲食影片"]] },
+      { date: "2026-12-06", kind: "回覆", category: "音樂劇", title: "《鐘樓怪人》｜信義場現場推薦", summary: "在討論信義場演出的串文下，給《鐘樓怪人》一句短評，覺得每聽一次都值得。", id: "Dgm1oNqE2vx" },
       { date: "2026-12-06", kind: "串文", category: "觀影心得", title: "愚者之夜｜反烏托邦中的階級與掙扎", summary: "作者分享初看《愚者之夜》的感受，關注科幻反烏托邦設定中，社會底層面對的困境與選擇；也特別留意提琴配樂如何襯托繁華城市與階級處境之間的反差。", summaryOnly: true, id: "DgkrGSBE_oa" },
       { date: "2026-12-05", kind: "串文", category: "觀影心得", title: "盧丹的惡魔｜宗教、權力與獵巫的壓迫感", summary: "作者觀看重映的《盧丹的惡魔》，從宗教衝突、政治角力、性壓抑與群眾盲從等面向，解讀主角遭到指控的故事。他認為電影以令人窒息、沉重的方式呈現個人被時代環境與權力鬥爭吞沒的無力感。", summaryOnly: true, id: "Dgj5Eink4RX" },
-      { date: "2026-12-03", kind: "串文", category: "音樂會", title: "高師大管樂音樂會：鐘琴的清澈與打擊樂的張力", summary: "作者記錄高師大管樂演出的聆聽感受：開場稍有不穩，隨後恢復節奏，鐘琴的清脆音色帶來空靈、純淨的畫面；後半場的和諧與打擊樂的激昂節奏，以及曲目的張力起伏，讓人投入其中。", id: "DgfgGFFEwKK" },
-      { date: "2026-11-22", kind: "串文", category: "音樂會", title: "王羽佳與馬勒樂團：從微弱音群聽見演奏的層次", summary: "作者從王羽佳細膩的觸鍵談起，特別欣賞低音量快速音群中的細微變化，形容如同湖面漣漪。相較於高亢段落的明顯張力，更打動他的是細膩層次所傳遞的情緒，以及馬勒樂團與鋼琴協奏曲的整體搭配。", id: "DgA9lSqEwh4" },
+      { date: "2026-12-03", kind: "串文", category: "音樂會", title: "高師大管樂｜清脆鐘琴與激昂打擊樂", summary: "開場稍有不穩，很快找回節奏。鐘琴清脆空靈，後半場的打擊樂節奏激烈，曲目張力起伏鮮明。也提到先前的高師大音樂劇有專業劇團的水準。", id: "DgfgGFFEwKK" },
+      { date: "2026-11-22", kind: "串文", category: "音樂會", title: "王羽佳與馬勒樂團｜輕觸鍵裡的層次", summary: "王羽佳把低音量的快速音群彈得像湖面漣漪，細膩的觸鍵讓情緒在強弱之間浮現。前一天的長榮交響樂團像電影原聲帶，馬勒樂團搭配鋼琴協奏曲，聽起來就像電影本身。", id: "DgA9lSqEwh4" },
       { date: "2026-11-05", kind: "串文", category: "醫學與健康", title: "維他命 D 與耳石脫落風險", summary: "作者從家人的耳石脫落困擾出發，分享維他命 D3 補充與復發風險的研究說法，並比較不同補充劑量；貼文未列出可核對的具體研究。", caution: "原文所述效果與劑量尚未核對，不作為個人補充或治療建議。", id: "DfW_NJKEy0S" },
       { date: "2026-11-01", kind: "串文", category: "運動與人體", title: "久坐手麻與神經滑動：症狀處理之外還要評估什麼？", summary: "作者分享正中、尺與橈神經滑動的教學影片，指出這類方法的效果因人而異，偏向處理下游症狀；造成手麻的上游原因仍需要進一步評估。", id: "DfM2f89k-xJ" },
       { date: "2026-11-01", kind: "回覆", category: "運動與人體", title: "一定要運動滿 30 分鐘才有燃脂效果嗎？", summary: "回應爬坡機訓練文宣，作者質疑「30 分鐘以上才有燃脂效果」的依據，並表示目前研究不支持這種固定時間門檻的說法。", id: "DfMumzZk4QS" },
