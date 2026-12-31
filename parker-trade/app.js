@@ -20,18 +20,18 @@ $$('[data-icon]').forEach(i=>i.innerHTML=svg(i.dataset.icon));
 const source='https://www.threads.com/@parkerpedia0/post/';
 const posts=[
 [11,'DgzC0xdmtDg','進場','14:05','首筆進場','第一篇只有附圖。第二張成交單顯示買進 1 口華航期，12/14 的平倉明細也列出這筆成本。'],
-[14,'Dg68DCknBgO','出場','15:39','損益 +2,600 元','平倉明細顯示，20.75 元買進的 1 口以 22.05 元賣出，損益 +2,600 元。截圖未列成交時刻，日期依原文。'],
+[14,'Dg68DCknBgO','出場','15:39','損益 +2,600 元','平倉明細顯示，20.75 元買進的 1 口以 22.05 元賣出，損益 +2,600 元。截圖未列成交時刻，日期依原文。',2600],
 [15,'Dg9NNBnHIBY','進場','12:48','買進 1 月合約','買進 1 口 2027 年 1 月合約。依合約月份、口數與價差，推定對應 12/16 的出場文。'],
-[16,'Dg_y3tPmjW5','出場','12:55','損益 +400 元','賣出 1 口，貼文記載損益 +400 元。與 12/15 的買價相差 0.20 元，依合約和口數推定配對。'],
+[16,'Dg_y3tPmjW5','出場','12:55','損益 +400 元','賣出 1 口，貼文記載損益 +400 元。與 12/15 的買價相差 0.20 元，依合約和口數推定配對。',400],
 [17,'DhCpQsLHDsF','進場','15:29','再次進場','買進 1 口。12/21 平倉明細列出這口的成本為 21.70 元，對應當天較早的賣單。'],
 [18,'DhKPuUqnAGy','加倉','14:20','加倉後共 2 口','12/18 加買 1 口，兩口平均成本為 21.60 元。這篇在 12/20 週日發布，圖上依成交日定位。'],
-[21,'DhMoiJGIwgY','出場','12:35','損益 +1,700 元','兩口價差合計 0.90 元，未扣成本試算為 +1,800 元。原文寫 +1,700 元，第三張明細為 +1,696 元，未列差額原因。'],
+[21,'DhMoiJGIwgY','出場','12:35','損益 +1,700 元','兩口價差合計 0.90 元，未扣成本試算為 +1,800 元。原文寫 +1,700 元，第三張明細為 +1,696 元，未列差額原因。',1700],
 [22,'DhPURWaHECQ','進場','13:36','再次進場','12/22 13:33:28 買進華航期 202701 一口，成交價 21.70 元，於 12/30 平倉。'],
 [23,'DhRwOeAo5ji','加倉','12:19','加倉後持有 2 口','12:12:48 買進華航期 202701 一口，成交價 21.40 元。未平倉共 2 口，平均成本 21.55 元。這口於 12/31 平倉。'],
 [28,'DhexQhko_DY','進場','13:38','首次買進正新期','12/28 13:30:14 買進正新期 202701 一口，成交價 28.05 元，尚無出場貼文。'],
-[30,'Dhj5UZeo43d','出場','13:24','損益 −1,000 元','華航期 202701 平倉 1 口，對應 12/22 買進 21.70 元。原文列 −1,000 元，截圖列 −1,052 元。成交價 21.20 元，時間未揭露。'],
-[31,'Dhmf-7NI9IX','出場','13:41','損益 +600 元','華航期 202701 以 21.70 元平倉 1 口，對應 12/23 買進 21.40 元。貼文列平倉損益 +600 元，成交時間未揭露。']
-].map(([day,id,type,posted,title,note],i)=>({day,id,type,posted,title,note,i,code:id==="DhexQhko_DY"?"2105":"2610",name:id==="DhexQhko_DY"?"正新":"華航",pub:i===5?20:day,symbol:i<2?'202612':'202701',side:type==='出場'?'sell':'buy',items:[]}));
+[30,'Dhj5UZeo43d','出場','13:24','損益 −1,000 元','華航期 202701 平倉 1 口，對應 12/22 買進 21.70 元。原文列 −1,000 元，截圖列 −1,052 元。成交價 21.20 元，時間未揭露。',-1000],
+[31,'Dhmf-7NI9IX','出場','13:41','損益 +600 元','華航期 202701 以 21.70 元平倉 1 口，對應 12/23 買進 21.40 元。貼文列平倉損益 +600 元，成交時間未揭露。',600]
+].map(([day,id,type,posted,title,note,realized],i)=>({day,id,type,posted,title,note,realized,i,code:id==="DhexQhko_DY"?"2105":"2610",name:id==="DhexQhko_DY"?"正新":"華航",pub:i===5?20:day,symbol:i<2?'202612':'202701',side:type==='出場'?'sell':'buy',items:[]}));
 const trades=[
 [0,20.75,'12:56:49',1],[1,22.05,'未揭露',0],
 [2,21.50,'12:43:53',3],[3,21.70,'12:51:47',2],
@@ -238,3 +238,30 @@ window.addEventListener('scroll',()=>{
 },{passive:true});
 feed();details();draw();highlight(true);
 new ResizeObserver(draw).observe(plot);
+
+function drawPerformance(){
+ const chart=$('#performance-chart');
+ const number=new Intl.NumberFormat('zh-TW');
+ let balance=0;
+ const results=posts.filter(p=>Number.isFinite(p.realized)).map(p=>{
+  balance+=p.realized;
+  return {day:p.day,balance,change:p.realized};
+ });
+ if(!results.length)return;
+ $('#performance-total').textContent=new Intl.NumberFormat('zh-TW',{signDisplay:'exceptZero'}).format(balance)+' 元';
+ const points=[{day:posts[0].day,balance:0},...results];
+ const width=Math.max(280,chart.clientWidth),height=206,left=52,right=width-18,top=26,bottom=171;
+ const low=Math.min(0,...points.map(p=>p.balance)),high=Math.max(1000,...points.map(p=>p.balance));
+ const x=day=>left+(day-points[0].day)/(points.at(-1).day-points[0].day||1)*(right-left);
+ const y=value=>bottom-(value-low)/(high-low)*(bottom-top);
+ const ticks=[low,Math.round((high+low)/2/100)*100,high];
+ chart.setAttribute('viewBox','0 0 '+width+' '+height);
+ const line=points.slice(1).map(p=>'H'+x(p.day)+'V'+y(p.balance)).join(' ');
+ chart.innerHTML=ticks.map(value=>`<path d="M${left} ${y(value)}H${right}" stroke="#dce5f2" stroke-dasharray="4 4"/><text x="${left-8}" y="${y(value)+4}" text-anchor="end">${number.format(value)}</text>`).join('')
+  +`<path d="M${x(points[0].day)} ${y(0)} ${line}" fill="none" stroke="#3074f8" stroke-width="3" stroke-linejoin="round"/>`
+  +points.map((point,index)=>`<circle cx="${x(point.day)}" cy="${y(point.balance)}" r="4.5" fill="#fff" stroke="#3074f8" stroke-width="2"><title>${date(point.day)}　累計 ${number.format(point.balance)} 元${index?'（本次 '+number.format(point.change)+' 元）':''}</title></circle>`).join('')
+  +points.map((point,index)=>index===points.length-2&&width<430?'':`<text x="${x(point.day)}" y="194" text-anchor="middle">${date(point.day)}</text>`).join('');
+}
+drawPerformance();
+new ResizeObserver(drawPerformance).observe($('#performance-chart'));
+
