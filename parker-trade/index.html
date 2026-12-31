@@ -38,6 +38,11 @@
 </section>
 <section class="card selected" id="selected" aria-label="交易詳情" aria-live="polite"></section>
 </div>
+<section class="card performance" id="performance" aria-labelledby="performance-title">
+<div class="titleLine"><h2 id="performance-title">績效走勢</h2><strong id="performance-total"></strong></div>
+<p>依貼文累計已實現損益（新台幣）</p>
+<svg id="performance-chart" role="img" aria-label="每次平倉後的累計已實現損益"></svg>
+</section>
 <section class="card radar" id="radar">
 <div class="titleLine"><h2><i data-icon="radar"></i>貼文雷達<span class="count" id="count">12</span></h2><div class="folds"><button id="allPosts" aria-controls="feed">展開全部</button><button id="fold" aria-expanded="true" aria-controls="postBody"><span>收合清單</span><i data-icon="down"></i></button></div></div>
 <div id="postBody"><div class="tools">
@@ -50,11 +55,6 @@
 <div class="titleLine"><h2><i data-icon="pairs"></i>進出場配對</h2></div>
 <div id="pairList"></div>
 <div class="summary"><span>貼文累計已實現損益</span><strong>+4,300 元</strong><button data-info><i data-icon="info"></i>查看計算差異</button></div>
-</section>
-<section class="card performance" id="performance" aria-labelledby="performance-title">
-<div class="titleLine"><h2 id="performance-title">績效走勢</h2><strong id="performance-total"></strong></div>
-<p>依貼文累計已實現損益（新台幣）</p>
-<svg id="performance-chart" role="img" aria-label="每次平倉後的累計已實現損益"></svg>
 </section>
 <footer><span id="views" aria-live="polite" title="台灣時間每日零時換日，重新整理也會計次">累計瀏覽 —　·　今日瀏覽 —</span><span>帕克交易 · 整理至 2026/12/31 · 台北時間</span><div><a href="https://www.threads.com/@parkerpedia0" rel="noopener noreferrer" target="_blank">Threads 原帳號</a><a href="https://www.twse.com.tw/zh/trading/historical/stock-day.html" rel="noopener noreferrer" target="_blank">臺灣證券交易所</a><button data-info>資料說明</button></div><span>僅供回顧，非投資建議。搜尋僅在本機處理。</span></footer>
 </main>
